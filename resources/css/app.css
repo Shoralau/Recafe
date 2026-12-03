@@ -1,0 +1,94 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+  /* Font */
+  --font-sans: "Poppins", sans-serif;
+
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Brand & primary */
+  --color-primary: #4E6547;
+  --color-primary-alt: #4D6546;
+  --color-primary-dark: #3C5036;
+  --color-primary-deep: #3C5236;
+  --color-primary-hover: #394D34;
+
+  /* Text */
+  --color-foreground: #5A3B2E;
+  --color-foreground-alt: #533A2A;
+  --color-muted: #7A6A5E;
+  --color-placeholder: #A39587;
+
+  /* Background & surface */
+  --color-background: #F8F5EE;
+  --color-background-alt: #EDE8DC;
+  --color-surface: #FFFDF8;
+  --color-surface-alt: #FFFEFB;
+  --color-surface-bright: #FFFEFA;
+  --color-surface-warm: #FAF7EF;
+  --color-surface-muted: #EFE9DC;
+
+  /* Sage surfaces & interaction states */
+  --color-sage: #E8EBDC;
+  --color-sage-alt: #E8E9DC;
+  --color-sage-soft: #F5F6EF;
+  --color-sage-light: #F7F7F0;
+  --color-sage-hover: #F6F7EE;
+
+  /* Border */
+  --color-border: #E6E0D2;
+  --color-border-input: #E8E1D5;
+  --color-border-strong: #C9C6B0;
+  --color-border-sage: #D8DFCC;
+  --color-border-sage-hover: #BDC9B2;
+  --color-border-muted: #A0907F;
+  --color-divider: #8B8175;
+  --color-control-border: #767676;
+
+  /* Accent */
+  --color-accent: #B8860B;
+  --color-danger: #9C4A3C;
+  --color-clay: #C9A799;
+
+  /* Neutral */
+  --color-white: #FFFFFF;
+  --color-image-placeholder: #D9D9D9;
+
+  /* Gradient stops */
+  --color-gradient-sage-light: #D9DCC8;
+  --color-gradient-sage: #C8CDB2;
+  --color-gradient-sage-deep: #C0C7A8;
+  --color-gradient-green: #5D7656;
+  /* Stop hijau gelap memakai --color-primary-dark */
+
+  /* Image overlays — opacity sesuai desain */
+  --color-overlay-strong: rgb(43 59 39 / 83%);
+  --color-overlay-soft: rgb(43 59 39 / 30%);
+  --color-overlay-card-strong: rgb(40 58 36 / 78%);
+  --color-overlay-card-soft: rgb(40 58 36 / 25%);
+
+  /* Shadow colors — bukan preset box-shadow */
+  --color-shadow-form: rgb(77 62 43 / 8%);
+  --color-shadow-card: rgb(60 40 30 / 15%);
+  --color-shadow-warm: rgb(90 59 46 / 7%);
+
+  --color-shadow-primary-22: rgb(78 101 71 / 22%);
+  --color-shadow-primary-25: rgb(78 101 71 / 25%);
+  --color-shadow-primary-28: rgb(78 101 71 / 28%);
+  --color-shadow-primary-30: rgb(78 101 71 / 30%);
+
+  --color-shadow-primary-alt-17: rgb(77 101 70 / 17%);
+  --color-shadow-primary-alt-22: rgb(77 101 70 / 22%);
+
+  --color-shadow-primary-dark: rgb(60 80 54 / 25%);
+  --color-shadow-primary-deep-16: rgb(60 82 54 / 16%);
+  --color-shadow-primary-deep-25: rgb(60 82 54 / 25%);
+  --color-shadow-danger: rgb(156 74 60 / 25%);
+}
