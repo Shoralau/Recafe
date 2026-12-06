@@ -13,6 +13,6 @@ class PenggunaSeeder extends Seeder
     public function run(): void
     {
         Pengguna::factory()->admin()->create();
-        Pengguna::factory()->create();
+        Pengguna::factory()->user()->create();
     }
 }

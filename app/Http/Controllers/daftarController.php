@@ -2,63 +2,49 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Pengguna;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
+use Illuminate\View\View;
 
 class daftarController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
+    public function index(): View
     {
         return view('auth.daftar');
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
+    public function store(Request $request): RedirectResponse
     {
-        //
+        $validated = $request->validate([
+            'email' => ['required', 'email', 'max:100', Rule::unique('pengguna', 'email')],
+            'username' => ['required', 'string', 'max:50', Rule::unique('pengguna', 'username')],
+            'password' => ['required', 'string', 'min:8', 'max:255'],
+        ], [
+            'email.unique' => 'Email ini sudah terdaftar.',
+            'username.unique' => 'Username ini sudah digunakan.',
+            'password.min' => 'Password minimal 8 karakter.',
+        ]);
+
+        Pengguna::create([
+            'id_pengguna' => $this->generateIdPengguna(),
+            ...$validated,
+            'role' => 'user',
+        ]);
+
+        return redirect()
+            ->route('login')
+            ->with('status', 'Akun berhasil dibuat. Silakan masuk.');
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
+    private function generateIdPengguna(): string
     {
-        //
-    }
+        do {
+            $id = Str::upper(Str::random(7));
+        } while (Pengguna::whereKey($id)->exists());
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
-    {
-        //
+        return $id;
     }
 }

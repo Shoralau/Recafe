@@ -24,6 +24,13 @@
                         Masuk untuk menemukan cafe yang sesuai dengan preferensimu.
                     </p>
 
+                    @if (session('status'))
+                        <div class="mb-6 rounded-lg border border-primary-alt bg-sage px-4 py-3 text-sm text-primary-deep"
+                            role="status">
+                            {{ session('status') }}
+                        </div>
+                    @endif
+
                     <form method="POST" action="{{ route('login.store') }}" class="mt-10 space-y-6">
                         @csrf
                         <div>

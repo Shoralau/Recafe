@@ -19,8 +19,8 @@ class PenggunaFactory extends Factory
     {
         return [
             'id_pengguna' => fake()->unique()->regexify('[A-Z0-9]{7}'),
-            'email' => 'user@example.com',
-            'username' => 'user',
+            'email' => fake()->unique()->safeEmail(),
+            'username' => fake()->unique()->userName(),
             'password' => 'user123',
             'role' => 'user',
         ];
@@ -33,6 +33,16 @@ class PenggunaFactory extends Factory
             'username' => 'admin',
             'password' => 'admin123',
             'role' => 'admin',
+        ]);
+    }
+
+    public function user(): static
+    {
+        return $this->state(fn (array $attributes): array => [
+            'email' => 'user@example.com',
+            'username' => 'user',
+            'password' => 'user123',
+            'role' => 'user',
         ]);
     }
 }

@@ -21,14 +21,18 @@
                         Buat akun baru.
                     </h1>
 
-                    <div class="mt-8 space-y-5">
+                    <form method="POST" action="{{ route('daftar.store') }}" class="mt-8 space-y-5">
+                        @csrf
                         <div>
                             <label for="email" class="mb-2 block text-xs font-medium text-foreground">
                                 Email
                             </label>
                             <input id="email" name="email" type="email" autocomplete="email"
-                                placeholder="Masukkan alamat email"
+                                value="{{ old('email') }}" placeholder="Masukkan alamat email"
                                 class="h-11 w-full rounded-lg border border-border bg-surface px-3.5 text-sm text-foreground outline-none transition placeholder:text-placeholder focus:border-primary focus:ring-2 focus:ring-primary/20 sm:h-11" />
+                            @error('email')
+                                <p class="mt-2 text-xs text-danger" role="alert">{{ $message }}</p>
+                            @enderror
                         </div>
 
                         <div>
@@ -36,8 +40,11 @@
                                 Username
                             </label>
                             <input id="username" name="username" type="text" autocomplete="username"
-                                placeholder="Buat username"
+                                value="{{ old('username') }}" placeholder="Buat username"
                                 class="h-11 w-full rounded-lg border border-border bg-surface px-3.5 text-sm text-foreground outline-none transition placeholder:text-placeholder focus:border-primary focus:ring-2 focus:ring-primary/20 sm:h-11" />
+                            @error('username')
+                                <p class="mt-2 text-xs text-danger" role="alert">{{ $message }}</p>
+                            @enderror
                         </div>
 
                         <div>
@@ -54,13 +61,16 @@
                                     Lihat
                                 </button>
                             </div>
+                            @error('password')
+                                <p class="mt-2 text-xs text-danger" role="alert">{{ $message }}</p>
+                            @enderror
                         </div>
 
-                        <button type="button"
+                        <button type="submit"
                             class="h-11 w-full rounded-lg bg-primary px-6 text-sm font-semibold text-white transition hover:bg-primary-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
                             Daftar
                         </button>
-                    </div>
+                    </form>
 
                     <p class="mt-5 flex flex-wrap items-center gap-x-1 text-xs leading-5 text-foreground-alt sm:text-[13px]">
                         <span>Sudah punya akun?</span>
