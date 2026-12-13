@@ -2,9 +2,9 @@
 
 use App\Http\Controllers\daftarController;
 use App\Http\Controllers\loginController;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
 Route::get('/', function () {
@@ -49,7 +49,9 @@ Route::get('/user/preferensi/edit', function (): View {
 Route::get('/user/akun', function (): View {
     abort_unless(Auth::user()?->role === 'user', 403);
 
-    return view('user.akun');
+    $alamat = Auth::user()?->preferensi()->latest('tanggal_isi')->value('alamat_pengguna');
+
+    return view('user.akun', ['alamat' => $alamat]);
 })->middleware('auth')->name('user.akun');
 
 Route::post('/logout', function (): RedirectResponse {
