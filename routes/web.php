@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\daftarController;
 use App\Http\Controllers\loginController;
+use App\Models\Cafe;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -23,10 +24,44 @@ Route::post('/daftar', [daftarController::class, 'store'])
 Route::get('/admin/data', function (): View {
     abort_unless(Auth::user()?->role === 'admin', 403); // mencegah akses ke halaman admin/data jika pengguna yang sedang login bukan admin
 
-    return view('admin.data');
+    return view('admin.data', [
+        'cafes' => Cafe::query()->orderBy('id_cafe')->get(),
+    ]);
 })->middleware('auth')->name('admin.data'); // middleware('auth') digunakan untuk memastikan
 //  bahwa hanya pengguna yang telah diautentikasi yang dapat mengakses halaman ini.
 // Jika pengguna belum login, mereka akan diarahkan ke halaman login.
+
+Route::get('/admin/cafe/tambah', function (): View {
+    abort_unless(Auth::user()?->role === 'admin', 403);
+
+    return view('admin.cafe-create');
+})
+    ->middleware('auth')
+    ->name('admin.cafe.create');
+
+Route::get('/admin/cafe/{cafe}', function (Cafe $cafe): View {
+    abort_unless(Auth::user()?->role === 'admin', 403);
+
+    return view('admin.cafe-show', ['cafe' => $cafe]);
+})
+    ->middleware('auth')
+    ->name('admin.cafe.show');
+
+Route::get('/admin/cafe/{cafe}/edit', function (Cafe $cafe): View {
+    abort_unless(Auth::user()?->role === 'admin', 403);
+
+    return view('admin.cafe-edit', ['cafe' => $cafe]);
+})
+    ->middleware('auth')
+    ->name('admin.cafe.edit');
+
+Route::get('/admin/akun', function (): View {
+    abort_unless(Auth::user()?->role === 'admin', 403);
+
+    return view('admin.akun');
+})
+    ->middleware('auth')
+    ->name('admin.akun');
 
 Route::get('/user/preferensi', function (): View {
     abort_unless(Auth::user()?->role === 'user', 403);
