@@ -4,6 +4,7 @@ use App\Http\Controllers\daftarController;
 use App\Http\Controllers\loginController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
 Route::get('/', function () {
@@ -32,3 +33,29 @@ Route::get('/user/preferensi', function (): View {
 
     return view('user.preferensi');
 })->middleware('auth')->name('user.preferensi');
+
+Route::get('/user/rekomendasi', function (): View {
+    abort_unless(Auth::user()?->role === 'user', 403);
+
+    return view('user.rekomendasi');
+})->middleware('auth')->name('user.rekomendasi');
+
+Route::get('/user/preferensi/edit', function (): View {
+    abort_unless(Auth::user()?->role === 'user', 403);
+
+    return view('user.edit-preferensi');
+})->middleware('auth')->name('user.preferensi.edit');
+
+Route::get('/user/akun', function (): View {
+    abort_unless(Auth::user()?->role === 'user', 403);
+
+    return view('user.akun');
+})->middleware('auth')->name('user.akun');
+
+Route::post('/logout', function (): RedirectResponse {
+    Auth::logout();
+    request()->session()->invalidate();
+    request()->session()->regenerateToken();
+
+    return redirect()->route('login');
+})->middleware('auth')->name('logout');

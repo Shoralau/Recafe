@@ -124,11 +124,11 @@
                     @endforeach
 
                     <div class="flex justify-end pt-7">
-                        <button type="button"
+                        <a href="{{ route('user.rekomendasi') }}"
                             class="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3 text-sm font-semibold text-white shadow-[0_8px_18px_rgba(77,101,70,0.17)] transition hover:bg-primary-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
                             Lihat Rekomendasi
                             <span aria-hidden="true">→</span>
-                        </button>
+                        </a>
                     </div>
                 </form>
             </section>
