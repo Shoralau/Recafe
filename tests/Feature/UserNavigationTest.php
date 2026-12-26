@@ -2,9 +2,12 @@
 
 namespace Tests\Feature;
 
+use App\Models\Cafe;
+use App\Models\Fasilitas;
 use App\Models\Pengguna;
 use App\Models\Preferensi;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
 class UserNavigationTest extends TestCase
@@ -20,7 +23,8 @@ class UserNavigationTest extends TestCase
         $response->assertOk()
             ->assertViewIs('user.rekomendasi')
             ->assertSee(route('user.preferensi.edit'))
-            ->assertSee(route('user.akun'));
+            ->assertSee(route('user.akun'))
+            ->assertSee(route('user.cafe.show', ['cafe' => 'CF-01']));
     }
 
     public function test_user_can_open_edit_preferences_page(): void
@@ -32,6 +36,19 @@ class UserNavigationTest extends TestCase
         $response->assertOk()
             ->assertViewIs('user.edit-preferensi')
             ->assertSee(route('user.preferensi'));
+    }
+
+    public function test_user_can_open_recommendation_history(): void
+    {
+        $user = Pengguna::factory()->create();
+
+        $response = $this->actingAs($user)->get(route('user.history'));
+
+        $response->assertOk()
+            ->assertViewIs('user.history')
+            ->assertSee('2 hasil rekomendasi')
+            ->assertSee('Hasil rekomendasi #02')
+            ->assertSee(route('user.rekomendasi'));
     }
 
     public function test_user_can_open_account_information_page(): void
@@ -47,6 +64,40 @@ class UserNavigationTest extends TestCase
             ->assertViewIs('user.akun')
             ->assertSee('test-user')
             ->assertSee('test-user@example.com');
+    }
+
+    public function test_user_can_open_cafe_detail_with_facilities(): void
+    {
+        $user = Pengguna::factory()->create();
+        $cafe = Cafe::create([
+            'id_cafe' => 'CF-01',
+            'nama_cafe' => 'Calibre Coffee Roaster',
+            'alamat_cafe' => 'Jl. Raya Darmo No. 12, Wonokromo, Surabaya',
+            'latitude' => -7.2850000,
+            'longitude' => 112.7370000,
+            'harga_terendah' => 25000,
+            'harga_tertinggi' => 60000,
+            'rating' => 4.8,
+            'rata_pengunjung' => 120,
+            'foto_cafe' => 'calibre.jpg',
+        ]);
+        $facility = Fasilitas::create([
+            'id_fasilitas' => 'FAS-001',
+            'nama_fasilitas' => 'Toilet',
+        ]);
+        DB::table('cafe_fasilitas')->insert([
+            'id_cafe' => $cafe->id_cafe,
+            'id_fasilitas' => $facility->id_fasilitas,
+            'status_fascafe' => true,
+        ]);
+
+        $response = $this->actingAs($user)->get(route('user.cafe.show', $cafe));
+
+        $response->assertOk()
+            ->assertViewIs('user.detailcafe')
+            ->assertSee('Calibre Coffee Roaster')
+            ->assertSee('Jl. Raya Darmo No. 12, Wonokromo, Surabaya')
+            ->assertSee('Toilet');
     }
 
     public function test_account_information_shows_the_latest_preference_address(): void

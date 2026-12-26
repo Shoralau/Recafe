@@ -3,8 +3,9 @@
 @section('title', 'Form Preferensi - Recafe')
 
 @section('content')
-    <div class="min-h-screen bg-background text-foreground">
-        <header class="border-b border-muted bg-surface">
+    <div
+        class="min-h-screen bg-[url('/assets/images/tanaman1.png')] bg-cover bg-center bg-background text-foreground lg:bg-fixed">
+        <header class="fixed inset-x-0 top-0 z-50 border-b border-border/70 bg-surface/95 backdrop-blur">
             <div class="mx-auto flex min-h-20 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8 lg:px-12">
                 <a href="/" class="text-2xl font-bold text-primary-alt">Recafe.</a>
                 <p class="hidden text-[10px] font-semibold tracking-[0.15em] text-muted sm:block">
@@ -13,10 +14,13 @@
             </div>
         </header>
 
-        <main class="mx-auto max-w-7xl px-4 py-8 sm:px-8 sm:py-10 lg:px-12 lg:py-12">
-            <section class="mx-auto max-w-[1000px] overflow-hidden rounded-[22px] border border-border-input bg-surface shadow-[0_18px_50px_rgba(77,62,43,0.08)]">
-                <div class="relative flex min-h-[190px] items-end overflow-hidden px-6 py-8 sm:px-10 sm:py-9 lg:px-[42px]">
-                    <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1600&q=85"
+        <main
+            class="mx-auto max-w-7xl px-4 pb-10 pt-[120px] sm:px-8 sm:pb-12 sm:pt-[128px] lg:px-12">
+            <section
+                class="mx-auto max-w-[760px] overflow-hidden rounded-[28px] border border-border-input bg-surface shadow-[0_18px_50px_rgba(77,62,43,0.08)]">
+                <div
+                    class="relative flex min-h-[160px] items-end overflow-hidden px-6 py-7 sm:px-10 sm:py-8 lg:px-[42px]">
+                    <img src="{{ asset('assets/images/cafe5.png') }}"
                         alt="" class="absolute inset-0 h-full w-full object-cover" />
                     <div
                         class="absolute inset-0 bg-[linear-gradient(90deg,var(--color-overlay-strong)_0%,var(--color-overlay-soft)_100%)]">
@@ -31,7 +35,7 @@
                         </label>
                         <textarea id="address" name="address" rows="3"
                             placeholder="Masukkan alamat lengkap"
-                            class="mt-3 min-h-28 w-full resize-y rounded-[14px] border border-border-input bg-surface px-4 py-3.5 text-sm text-foreground outline-none transition placeholder:text-placeholder focus:border-primary focus:ring-2 focus:ring-primary/20"></textarea>
+                            class="mt-3 min-h-28 w-full resize-y rounded-[14px] border border-border-input bg-sage-alt px-4 py-3.5 text-sm text-black outline-none transition placeholder:text-placeholder focus:border-primary focus:ring-2 focus:ring-primary/20"></textarea>
                     </div>
 
                     @foreach ([
@@ -51,7 +55,7 @@
                             'Pilih angka tinggi jika kamu ingin cafe dengan rating terbaik.',
                         ],
                     ] as $question)
-                        <fieldset class="border-b border-border-input pb-7 pt-5">
+                        <fieldset class="border-b border-border-input pb-7">
                             <legend class="text-sm font-semibold pt-8">{{ $question[1] }}</legend>
                             <p class="mt-0 text-xs leading-5 text-placeholder">{{ $question[2] }}</p>
 
@@ -61,7 +65,7 @@
                                         <input type="radio" name="{{ $question[0] }}" value="{{ $value }}"
                                             data-preference-radio class="peer sr-only" />
                                         <span
-                                            class="flex min-h-12 items-center justify-center rounded-[10px] border border-border-input bg-surface text-sm font-semibold transition hover:border-primary hover:bg-sage-soft peer-checked:border-primary peer-checked:bg-primary peer-checked:text-white peer-disabled:cursor-not-allowed peer-disabled:bg-surface-muted peer-disabled:text-placeholder peer-disabled:opacity-60 peer-focus-visible:ring-2 peer-focus-visible:ring-primary peer-focus-visible:ring-offset-2">
+                                            class="flex min-h-12 items-center justify-center rounded-[10px] border border-border-input bg-surface text-sm font-semibold transition hover:border-primary hover:bg-sage-soft peer-checked:border-primary peer-checked:bg-primary peer-checked:text-white peer-checked:hover:bg-placeholder peer-disabled:cursor-not-allowed peer-disabled:bg-surface-muted peer-disabled:text-placeholder peer-disabled:opacity-60 peer-focus-visible:ring-2 peer-focus-visible:ring-primary peer-focus-visible:ring-offset-2">
                                             {{ $value }}
                                         </span>
                                     </label>
@@ -74,14 +78,14 @@
                         </fieldset>
                     @endforeach
 
-                    <fieldset class="border-b border-border-input pb-7 pt-5">
+                    <fieldset class="border-b border-border-input pb-7">
                         <legend class="text-sm font-semibold pt-8">5. Fasilitas apa yang kamu butuhkan?</legend>
                         <div class="mt-4 grid gap-3 sm:grid-cols-2">
                             @foreach (['Toilet', 'Wi-Fi', 'Parkir', 'Cocok untuk laptop', 'Cocok untuk anak-anak', 'Tempat duduk area terbuka', 'Pertunjukan Live'] as $facility)
                                 <label
-                                    class="flex min-h-12 cursor-pointer items-center gap-3 rounded-[11px] border border-border-input bg-surface px-4 py-3 text-sm transition hover:border-primary hover:bg-sage-soft">
+                                    class="flex min-h-12 cursor-pointer items-center gap-3 rounded-[11px] border border-border-input bg-surface px-4 py-3 text-sm transition hover:border-primary hover:bg-sage-soft has-[:checked]:border-primary has-[:checked]:bg-primary has-[:checked]:text-white">
                                     <input type="checkbox" name="facilities[]" value="{{ $facility }}"
-                                        class="size-4 rounded border-control-border accent-primary" />
+                                        class="size-4 rounded border-control-border accent-sage-alt" />
                                     <span>{{ $facility }}</span>
                                 </label>
                             @endforeach
@@ -100,7 +104,7 @@
                             'Pilih angka tinggi jika kamu ingin cafe yang sepi dan tenang.',
                         ],
                     ] as $question)
-                        <fieldset class="border-b border-border-input pb-7 pt-5">
+                        <fieldset class="border-b border-border-input pb-7">
                             <legend class="text-sm font-semibold pt-8">{{ $question[1] }}</legend>
                             <p class="mt-0 text-xs leading-5 text-placeholder">{{ $question[2] }}</p>
 
@@ -110,7 +114,7 @@
                                         <input type="radio" name="{{ $question[0] }}" value="{{ $value }}"
                                             data-preference-radio class="peer sr-only" />
                                         <span
-                                            class="flex min-h-12 items-center justify-center rounded-[10px] border border-border-input bg-surface text-sm font-semibold transition hover:border-primary hover:bg-sage-soft peer-checked:border-primary peer-checked:bg-primary peer-checked:text-white peer-disabled:cursor-not-allowed peer-disabled:bg-surface-muted peer-disabled:text-placeholder peer-disabled:opacity-60 peer-focus-visible:ring-2 peer-focus-visible:ring-primary peer-focus-visible:ring-offset-2">
+                                            class="flex min-h-12 items-center justify-center rounded-[10px] border border-border-input bg-surface text-sm font-semibold transition hover:border-primary hover:bg-sage-soft peer-checked:border-primary peer-checked:bg-primary peer-checked:text-white peer-checked:hover:bg-placeholder peer-disabled:cursor-not-allowed peer-disabled:bg-surface-muted peer-disabled:text-placeholder peer-disabled:opacity-60 peer-focus-visible:ring-2 peer-focus-visible:ring-primary peer-focus-visible:ring-offset-2">
                                             {{ $value }}
                                         </span>
                                     </label>

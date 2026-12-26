@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 #[Fillable([
     'id_cafe',
@@ -39,5 +40,17 @@ class Cafe extends Model
             'rating' => 'decimal:2',
             'rata_pengunjung' => 'integer',
         ];
+    }
+
+    public function fasilitas(): BelongsToMany
+    {
+        return $this->belongsToMany(
+            Fasilitas::class,
+            'cafe_fasilitas',
+            'id_cafe',
+            'id_fasilitas',
+            'id_cafe',
+            'id_fasilitas',
+        )->withPivot('status_fascafe');
     }
 }

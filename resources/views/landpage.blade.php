@@ -62,7 +62,7 @@
                 </div>
 
                 <div class="relative">
-                    <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1200&q=85"
+                    <img src="{{ asset('assets/images/cafe1.png') }}"
                         alt="Suasana cafe yang nyaman"
                         class="h-[360px] w-full rounded-2xl object-cover sm:h-[460px] lg:h-[500px]" />
                     <p
@@ -119,17 +119,17 @@
                         [
                             'Calibre Coffee Roaster',
                             'Suasana hijau untuk menikmati waktu santai.',
-                            'https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=900&q=85',
+                            asset('assets/images/cafe2.png'),
                         ],
                         [
                             'Ada Apa Dengan Kopi (AADK)',
                             'Interior semi-outdoor',
-                            'https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=900&q=85',
+                            asset('assets/images/cafe3.png'),
                         ],
                         [
                             'Volks Coffee',
                             'Sudut nyaman untuk menikmati secangkir kopi.',
-                            'https://images.unsplash.com/photo-1559305616-3f99cd43e353?auto=format&fit=crop&w=900&q=85',
+                            asset('assets/images/cafe4.png'),
                         ],
                     ] as $cafe)
                         <article class="overflow-hidden rounded-[20px] bg-surface-alt">

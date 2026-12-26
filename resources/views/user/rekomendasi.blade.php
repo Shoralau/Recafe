@@ -15,6 +15,7 @@
                     '1,2 km',
                     '4,8',
                     'https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=900&q=85',
+                    'CF-01',
                 ],
                 [
                     'Ada Apa Dengan Kopi (AADK)',
@@ -23,6 +24,7 @@
                     '2,4 km',
                     '4,7',
                     'https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=900&q=85',
+                    'CF-002',
                 ],
                 [
                     'Volks Coffee',
@@ -31,6 +33,7 @@
                     '3,1 km',
                     '4,6',
                     'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=900&q=85',
+                    'CF-003',
                 ],
                 [
                     'Kopi Taman Sari',
@@ -39,6 +42,7 @@
                     '4,0 km',
                     '4,5',
                     'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=85',
+                    'CF-004',
                 ],
                 [
                     'Teduh Kopi & Ruang',
@@ -47,6 +51,7 @@
                     '4,6 km',
                     '4,5',
                     'https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=900&q=85',
+                    'CF-005',
                 ],
                 [
                     'Senja Kopi Roastery',
@@ -55,10 +60,11 @@
                     '5,2 km',
                     '4,4',
                     'https://images.unsplash.com/photo-1559305616-3f99cd43e353?auto=format&fit=crop&w=900&q=85',
+                    'CF-006',
                 ],
             ] as $index => $cafe)
-                <article
-                    class="overflow-hidden rounded-3xl border border-border bg-surface p-3 shadow-[0_10px_30px_rgba(60,40,30,0.08)] transition hover:-translate-y-1 hover:shadow-[0_16px_36px_rgba(60,40,30,0.12)]">
+                <a href="{{ route('user.cafe.show', ['cafe' => $cafe[6]]) }}"
+                    class="block overflow-hidden rounded-3xl border border-border bg-surface p-3 shadow-[0_10px_30px_rgba(60,40,30,0.08)] transition hover:-translate-y-1 hover:shadow-[0_16px_36px_rgba(60,40,30,0.12)] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
                     <div class="relative aspect-[4/3] overflow-hidden rounded-2xl bg-gradient-sage-light">
                         <img src="{{ $cafe[5] }}" alt="{{ $cafe[0] }}"
                             class="h-full w-full object-cover" />
@@ -104,7 +110,7 @@
                             </span>
                         </div>
                     </div>
-                </article>
+                </a>
             @endforeach
         </div>
     </div>

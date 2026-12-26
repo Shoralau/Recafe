@@ -61,7 +61,7 @@
                     </thead>
                     <tbody class="divide-y divide-border">
                         @forelse ($cafes as $cafe)
-                            <tr class="transition hover:bg-sage-soft">
+                            <tr class="transition">
                                 <td class="px-5 py-6 text-sm font-bold text-primary-dark">{{ $cafe->id_cafe }}</td>
                                 <td class="px-5 py-6 text-[15px] font-bold text-foreground">{{ $cafe->nama_cafe }}</td>
                                 <td class="max-w-[260px] px-5 py-6 text-sm leading-5 text-muted">{{ $cafe->alamat_cafe }}</td>
@@ -80,7 +80,7 @@
                                 <td class="px-5 py-6">
                                     <div class="flex items-center justify-center gap-2">
                                         <a href="{{ route('admin.cafe.show', $cafe) }}"
-                                            class="inline-flex min-h-9 items-center justify-center rounded-full border border-primary px-4 text-[13px] font-semibold text-primary transition hover:bg-sage-soft">
+                                            class="inline-flex min-h-9 items-center justify-center rounded-full border border-primary px-4 text-[13px] font-semibold text-primary transition hover:bg-primary hover:text-white">
                                             Detail
                                         </a>
                                         <a href="{{ route('admin.cafe.edit', $cafe) }}"

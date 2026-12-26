@@ -3,10 +3,12 @@
 @section('title', 'Informasi Akun - Recafe')
 
 @section('user-content')
+<div
+        class="-mx-4 -my-8 min-h-screen bg-[url('/assets/images/tanaman1.png')] bg-cover bg-center bg-background px-4 py-8 sm:-mx-8 sm:-my-10 sm:px-8 sm:py-10 lg:-mx-12 lg:-my-12 lg:px-12 lg:py-12 lg:bg-fixed">
     <div class="mx-auto max-w-[760px]">
         <section class="overflow-hidden rounded-[28px] border border-border bg-surface shadow-[0_18px_40px_rgba(90,59,46,0.07)]">
             <div class="relative flex min-h-[124px] items-end overflow-hidden px-6 py-7 sm:min-h-[150px] sm:px-10 sm:py-8">
-                <img src="https://plus.unsplash.com/premium_photo-1673203734665-0a534c043b7f?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                <img src="{{ asset('assets/images/tanaman2.png') }}"
                     alt="" class="absolute inset-0 h-full w-full object-cover" />
                 <div
                     class="absolute inset-0 bg-[linear-gradient(180deg,var(--color-overlay-strong)_0%,var(--color-overlay-soft)_100%)]">
@@ -48,4 +50,5 @@
             </div>
         </section>
     </div>
+</div>
 @endsection

@@ -19,6 +19,7 @@
                     @foreach ([
                         ['user.rekomendasi', 'Rekomendasi', 'M9.99984 2.5L12.2498 7.16667L17.3332 7.91667L13.6665 11.5L14.4998 16.5833L9.99984 14.1667L5.49984 16.5833L6.33317 11.5L2.6665 7.91667L7.74984 7.16667L9.99984 2.5Z'],
                         ['user.preferensi.edit', 'Ubah preferensi', 'M4 7h10M4 17h10M14 5l3 2-3 2M10 15l-3 2 3 2'],
+                        ['user.history', 'History Rekomendasi', 'M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z'],
                         ['user.akun', 'Informasi akun', 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0'],
                     ] as $item)
                         @php

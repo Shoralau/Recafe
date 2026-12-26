@@ -63,6 +63,43 @@ class AdminCafeTest extends TestCase
             ->assertSee('Volks Coffee');
     }
 
+    public function test_admin_can_open_cafe_change_history(): void
+    {
+        $admin = Pengguna::factory()->admin()->create();
+
+        $response = $this->actingAs($admin)->get(route('admin.history'));
+
+        $response->assertOk()
+            ->assertViewIs('admin.history')
+            ->assertSee('38 aktivitas')
+            ->assertSee('Calibre Coffee Roaster')
+            ->assertSee(route('admin.history'))
+            ->assertSee('id="calendar-grid"', false)
+            ->assertSee('id="date-range-button"', false);
+    }
+
+    public function test_admin_can_delete_cafe_from_detail_page(): void
+    {
+        $admin = Pengguna::factory()->admin()->create();
+        $cafe = Cafe::create([
+            'id_cafe' => 'CF-004',
+            'nama_cafe' => 'Cafe Dihapus',
+            'alamat_cafe' => 'Jl. Contoh No. 4, Surabaya',
+            'latitude' => -7.2800000,
+            'longitude' => 112.7300000,
+            'harga_terendah' => 10000,
+            'harga_tertinggi' => 30000,
+            'rating' => 4.0,
+            'rata_pengunjung' => 50,
+            'foto_cafe' => 'delete.jpg',
+        ]);
+
+        $response = $this->actingAs($admin)->delete(route('admin.cafe.destroy', $cafe));
+
+        $response->assertRedirect(route('admin.data'));
+        $this->assertDatabaseMissing('cafe', ['id_cafe' => $cafe->id_cafe]);
+    }
+
     public function test_user_cannot_open_admin_cafe_pages(): void
     {
         $user = Pengguna::factory()->create();
@@ -85,8 +122,13 @@ class AdminCafeTest extends TestCase
             route('admin.cafe.show', $cafe),
             route('admin.cafe.edit', $cafe),
             route('admin.akun'),
+            route('admin.history'),
         ] as $url) {
             $this->actingAs($user)->get($url)->assertForbidden();
         }
+
+        $this->actingAs($user)
+            ->delete(route('admin.cafe.destroy', $cafe))
+            ->assertForbidden();
     }
 }

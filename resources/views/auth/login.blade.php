@@ -82,7 +82,7 @@
         </section>
 
         <aside class="relative hidden min-h-screen overflow-hidden bg-sage lg:block" aria-hidden="true">
-            <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1600&q=85"
+            <img src="{{ asset('assets/images/cafe5.png') }}"
                 alt="" class="absolute inset-0 h-full w-full object-cover" />
             <div class="absolute inset-0 bg-foreground/10"></div>
         </aside>

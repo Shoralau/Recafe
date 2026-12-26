@@ -4,9 +4,11 @@
 
 @section('user-content')
 
+    <div
+        class="-mx-4 -my-8 min-h-screen bg-[url('/assets/images/tanaman1.png')] bg-cover bg-center bg-background px-4 py-8 sm:-mx-8 sm:-my-10 sm:px-8 sm:py-10 lg:-mx-12 lg:-my-12 lg:px-12 lg:py-12 lg:bg-fixed">
             <section class="mx-auto max-w-[1000px] overflow-hidden rounded-[22px] border border-border-input bg-surface shadow-[0_18px_50px_rgba(77,62,43,0.08)]">
                 <div class="relative flex min-h-[190px] items-end overflow-hidden px-6 py-8 sm:px-10 sm:py-9 lg:px-[42px]">
-                    <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1600&q=85"
+                    <img src="{{ asset('assets/images/cafe5.png') }}"
                         alt="" class="absolute inset-0 h-full w-full object-cover" />
                     <div
                         class="absolute inset-0 bg-[linear-gradient(90deg,var(--color-overlay-strong)_0%,var(--color-overlay-soft)_100%)]">
@@ -21,7 +23,7 @@
                         </label>
                         <textarea id="address" name="address" rows="3"
                             placeholder="Masukkan alamat lengkap"
-                            class="mt-3 min-h-28 w-full resize-y rounded-[14px] border border-border-input bg-surface px-4 py-3.5 text-sm text-foreground outline-none transition placeholder:text-placeholder focus:border-primary focus:ring-2 focus:ring-primary/20"></textarea>
+                            class="mt-3 min-h-28 w-full resize-y rounded-[14px] border border-border-input bg-sage-alt px-4 py-3.5 text-sm text-black outline-none transition placeholder:text-placeholder focus:border-primary focus:ring-2 focus:ring-primary/20"></textarea>
                     </div>
 
                     @foreach ([
@@ -51,7 +53,7 @@
                                         <input type="radio" name="{{ $question[0] }}" value="{{ $value }}"
                                             data-preference-radio class="peer sr-only" />
                                         <span
-                                            class="flex min-h-12 items-center justify-center rounded-[10px] border border-border-input bg-surface text-sm font-semibold transition hover:border-primary hover:bg-sage-soft peer-checked:border-primary peer-checked:bg-primary peer-checked:text-white peer-disabled:cursor-not-allowed peer-disabled:bg-surface-muted peer-disabled:text-placeholder peer-disabled:opacity-60 peer-focus-visible:ring-2 peer-focus-visible:ring-primary peer-focus-visible:ring-offset-2">
+                                            class="flex min-h-12 items-center justify-center rounded-[10px] border border-border-input bg-surface text-sm font-semibold transition hover:border-primary hover:bg-sage-soft peer-checked:border-primary peer-checked:bg-primary peer-checked:text-white peer-checked:hover:bg-placeholder peer-disabled:cursor-not-allowed peer-disabled:bg-surface-muted peer-disabled:text-placeholder peer-disabled:opacity-60 peer-focus-visible:ring-2 peer-focus-visible:ring-primary peer-focus-visible:ring-offset-2">
                                             {{ $value }}
                                         </span>
                                     </label>
@@ -69,9 +71,9 @@
                         <div class="mt-4 grid gap-3 sm:grid-cols-2">
                             @foreach (['Toilet', 'Wi-Fi', 'Parkir', 'Cocok untuk laptop', 'Cocok untuk anak-anak', 'Tempat duduk area terbuka', 'Pertunjukan Live'] as $facility)
                                 <label
-                                    class="flex min-h-12 cursor-pointer items-center gap-3 rounded-[11px] border border-border-input bg-surface px-4 py-3 text-sm transition hover:border-primary hover:bg-sage-soft">
+                                    class="flex min-h-12 cursor-pointer items-center gap-3 rounded-[11px] border border-border-input bg-surface px-4 py-3 text-sm transition hover:border-primary hover:bg-sage-soft has-[:checked]:border-primary has-[:checked]:bg-primary has-[:checked]:text-white">
                                     <input type="checkbox" name="facilities[]" value="{{ $facility }}"
-                                        class="size-4 rounded border-control-border accent-primary" />
+                                        class="size-4 rounded border-control-border accent-sage-alt" />
                                     <span>{{ $facility }}</span>
                                 </label>
                             @endforeach
@@ -100,7 +102,7 @@
                                         <input type="radio" name="{{ $question[0] }}" value="{{ $value }}"
                                             data-preference-radio class="peer sr-only" />
                                         <span
-                                            class="flex min-h-12 items-center justify-center rounded-[10px] border border-border-input bg-surface text-sm font-semibold transition hover:border-primary hover:bg-sage-soft peer-checked:border-primary peer-checked:bg-primary peer-checked:text-white peer-disabled:cursor-not-allowed peer-disabled:bg-surface-muted peer-disabled:text-placeholder peer-disabled:opacity-60 peer-focus-visible:ring-2 peer-focus-visible:ring-primary peer-focus-visible:ring-offset-2">
+                                            class="flex min-h-12 items-center justify-center rounded-[10px] border border-border-input bg-surface text-sm font-semibold transition hover:border-primary hover:bg-sage-soft peer-checked:border-primary peer-checked:bg-primary peer-checked:text-white peer-checked:hover:bg-placeholder peer-disabled:cursor-not-allowed peer-disabled:bg-surface-muted peer-disabled:text-placeholder peer-disabled:opacity-60 peer-focus-visible:ring-2 peer-focus-visible:ring-primary peer-focus-visible:ring-offset-2">
                                             {{ $value }}
                                         </span>
                                     </label>
@@ -122,6 +124,7 @@
                     </div>
                 </form>
     </section>
+    </div>
 
     <script>
         // ambil semua elemen radio button yang memiliki atribut data-preference-radio
