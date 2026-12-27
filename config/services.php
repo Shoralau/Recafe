@@ -35,4 +35,9 @@ return [
         ],
     ],
 
+    'apify' => [
+        'token' => env('APIFY_API_TOKEN'),
+        'google_maps_actor' => env('APIFY_GOOGLE_MAPS_ACTOR', 'compass~crawler-google-places'),
+    ],
+
 ];

@@ -6,6 +6,13 @@
     <div class="mx-auto max-w-[1200px]">
         <h1 class="text-2xl font-bold text-foreground sm:text-[34px]">Data cafe</h1>
 
+        @if (session('status'))
+            <div class="mt-6 rounded-lg border border-primary-alt bg-sage px-4 py-3 text-sm text-primary-deep"
+                role="status">
+                {{ session('status') }}
+            </div>
+        @endif
+
         <div class="mt-8 space-y-4 md:hidden">
             @forelse ($cafes as $cafe)
                 <article class="rounded-2xl border border-border bg-surface p-5">

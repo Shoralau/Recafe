@@ -37,9 +37,9 @@
                         </dd>
                     </div>
                     <div class="grid gap-1 py-4 sm:grid-cols-[180px_minmax(0,1fr)] sm:items-center sm:gap-4">
-                        <dt class="text-sm text-muted">Rata-rata pengunjung</dt>
+                        <dt class="text-sm text-muted">Kepadatan pengunjung</dt>
                         <dd class="text-[15px] text-foreground">
-                            {{ number_format($cafe->rata_pengunjung, 0, ',', '.') }} orang/minggu
+                            Rata-rata {{ number_format($cafe->rata_pengunjung, 0, ',', '.') }}% sepekan
                         </dd>
                     </div>
                 </dl>

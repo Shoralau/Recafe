@@ -97,6 +97,8 @@ class UserNavigationTest extends TestCase
             ->assertViewIs('user.detailcafe')
             ->assertSee('Calibre Coffee Roaster')
             ->assertSee('Jl. Raya Darmo No. 12, Wonokromo, Surabaya')
+            ->assertSee('Kepadatan pengunjung')
+            ->assertSee('Rata-rata 120% sepekan')
             ->assertSee('Toilet');
     }
 

@@ -13,56 +13,61 @@
             </div>
 
             <div class="relative w-full sm:w-auto">
-                <button id="date-range-button" type="button"
-                    class="flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-border-input bg-surface px-5 text-sm font-medium text-foreground transition hover:border-primary hover:text-primary sm:w-auto"
-                    aria-expanded="false" aria-controls="date-range-panel">
-                    <svg class="size-5 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <rect x="3" y="5" width="18" height="16" rx="2" />
-                        <path d="M16 3v4M8 3v4M3 10h18" />
-                    </svg>
-                    <span id="date-range-label">1 Des 2026 - 31 Des 2026</span>
-                </button>
+                <form id="date-range-form" method="GET" action="{{ route('admin.history') }}">
+                    <input type="hidden" name="dari" id="date-range-start" value="{{ $tanggalAwal ?? '' }}">
+                    <input type="hidden" name="sampai" id="date-range-end" value="{{ $tanggalAkhir ?? '' }}">
 
-                <div id="date-range-panel"
-                    class="absolute right-0 z-20 mt-2 hidden w-full min-w-[280px] rounded-2xl border border-border bg-surface p-4 shadow-[0_18px_40px_rgba(90,59,46,0.16)] sm:w-[340px]">
-                    <div class="grid gap-3">
-                        <div class="flex items-center justify-between">
-                            <button id="calendar-prev" type="button"
-                                class="flex size-9 items-center justify-center rounded-full text-primary transition hover:bg-sage-soft"
-                                aria-label="Bulan sebelumnya">
-                                <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                                    aria-hidden="true">
-                                    <path d="m15 18-6-6 6-6" />
-                                </svg>
+                    <button id="date-range-button" type="button"
+                        class="flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-border-input bg-surface px-5 text-sm font-medium text-foreground transition hover:border-primary hover:text-primary sm:w-auto"
+                        aria-expanded="false" aria-controls="date-range-panel">
+                        <svg class="size-5 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="5" width="18" height="16" rx="2" />
+                            <path d="M16 3v4M8 3v4M3 10h18" />
+                        </svg>
+                        <span id="date-range-label">{{ $dateRangeLabel }}</span>
+                    </button>
+
+                    <div id="date-range-panel"
+                        class="absolute right-0 z-20 mt-2 hidden w-full min-w-[280px] rounded-2xl border border-border bg-surface p-4 shadow-[0_18px_40px_rgba(90,59,46,0.16)] sm:w-[340px]">
+                        <div class="grid gap-3">
+                            <div class="flex items-center justify-between">
+                                <button id="calendar-prev" type="button"
+                                    class="flex size-9 items-center justify-center rounded-full text-primary transition hover:bg-sage-soft"
+                                    aria-label="Bulan sebelumnya">
+                                    <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                        aria-hidden="true">
+                                        <path d="m15 18-6-6 6-6" />
+                                    </svg>
+                                </button>
+                                <p id="calendar-month" class="text-sm font-semibold text-foreground"></p>
+                                <button id="calendar-next" type="button"
+                                    class="flex size-9 items-center justify-center rounded-full text-primary transition hover:bg-sage-soft"
+                                    aria-label="Bulan berikutnya">
+                                    <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                        aria-hidden="true">
+                                        <path d="m9 18 6-6-6-6" />
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="grid grid-cols-7 text-center text-[10px] font-semibold text-muted">
+                                @foreach (['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'] as $weekday)
+                                    <span>{{ $weekday }}</span>
+                                @endforeach
+                            </div>
+                            <div id="calendar-grid"
+                                class="grid grid-cols-7 gap-1 touch-none select-none"
+                                aria-label="Pilih rentang tanggal">
+                            </div>
+                            <button id="apply-date-range" type="submit"
+                                class="mt-1 inline-flex min-h-11 items-center justify-center rounded-xl bg-primary px-5 text-sm font-semibold text-white transition hover:bg-primary-hover">
+                                Terapkan tanggal
                             </button>
-                            <p id="calendar-month" class="text-sm font-semibold text-foreground"></p>
-                            <button id="calendar-next" type="button"
-                                class="flex size-9 items-center justify-center rounded-full text-primary transition hover:bg-sage-soft"
-                                aria-label="Bulan berikutnya">
-                                <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                                    aria-hidden="true">
-                                    <path d="m9 18 6-6-6-6" />
-                                </svg>
-                            </button>
                         </div>
-                        <div class="grid grid-cols-7 text-center text-[10px] font-semibold text-muted">
-                            @foreach (['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'] as $weekday)
-                                <span>{{ $weekday }}</span>
-                            @endforeach
-                        </div>
-                        <div id="calendar-grid"
-                            class="grid grid-cols-7 gap-1 touch-none select-none"
-                            aria-label="Pilih rentang tanggal">
-                        </div>
-                        <button id="apply-date-range" type="button"
-                            class="mt-1 inline-flex min-h-11 items-center justify-center rounded-xl bg-primary px-5 text-sm font-semibold text-white transition hover:bg-primary-hover">
-                            Terapkan tanggal
-                        </button>
                     </div>
-                </div>
+                </form>
             </div>
         </header>
 
@@ -147,36 +152,49 @@
 
             <footer
                 class="flex flex-col gap-3 border-t border-border px-5 py-4 text-xs text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
-                <span>1-8 dari {{ $totalActivities }} aktivitas</span>
-                <div class="flex items-center gap-2">
-                    <button type="button"
-                        class="flex size-10 items-center justify-center rounded-lg border border-border text-muted">
-                        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="m15 18-6-6 6-6" />
-                        </svg>
-                    </button>
-                    <button type="button"
-                        class="flex size-10 items-center justify-center rounded-lg bg-primary text-xs font-semibold text-white">
-                        1
-                    </button>
-                    <button type="button"
-                        class="flex size-10 items-center justify-center rounded-lg border border-border text-foreground">
-                        2
-                    </button>
-                    <span>...</span>
-                    <button type="button"
-                        class="flex size-10 items-center justify-center rounded-lg border border-border text-foreground">
-                        5
-                    </button>
-                    <button type="button"
-                        class="flex size-10 items-center justify-center rounded-lg border border-border text-muted">
-                        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="m9 18 6-6-6-6" />
-                        </svg>
-                    </button>
-                </div>
+                <span>{{ count($histories) }} dari {{ $totalActivities }} aktivitas</span>
+
+                @if ($totalPages > 1)
+                    <div class="flex items-center gap-2">
+                        @if ($currentPage > 1)
+                            <a href="{{ route('admin.history', array_merge(request()->query(), ['page' => $currentPage - 1])) }}"
+                                aria-label="Halaman sebelumnya"
+                                class="flex size-10 items-center justify-center rounded-lg border border-border text-muted transition hover:border-primary hover:text-primary">
+                                <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="m15 18-6-6 6-6" />
+                                </svg>
+                            </a>
+                        @endif
+
+                        @foreach ($pageLinks as $link)
+                            @if ($link['page'] === null)
+                                <span class="flex size-10 items-center justify-center">...</span>
+                            @elseif ($link['page'] === $currentPage)
+                                <span aria-current="page"
+                                    class="flex size-10 items-center justify-center rounded-lg bg-primary text-xs font-semibold text-white">
+                                    {{ $link['label'] }}
+                                </span>
+                            @else
+                                <a href="{{ route('admin.history', array_merge(request()->query(), ['page' => $link['page']])) }}"
+                                    class="flex size-10 items-center justify-center rounded-lg border border-border text-foreground transition hover:border-primary hover:text-primary">
+                                    {{ $link['label'] }}
+                                </a>
+                            @endif
+                        @endforeach
+
+                        @if ($currentPage < $totalPages)
+                            <a href="{{ route('admin.history', array_merge(request()->query(), ['page' => $currentPage + 1])) }}"
+                                aria-label="Halaman berikutnya"
+                                class="flex size-10 items-center justify-center rounded-lg border border-border text-muted transition hover:border-primary hover:text-primary">
+                                <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="m9 18 6-6-6-6" />
+                                </svg>
+                            </a>
+                        @endif
+                    </div>
+                @endif
             </footer>
         </section>
     </div>
@@ -184,18 +202,13 @@
     <script>
         const dateRangeButton = document.getElementById('date-range-button');
         const dateRangePanel = document.getElementById('date-range-panel');
-        const dateRangeLabel = document.getElementById('date-range-label');
+        const dateRangeStart = document.getElementById('date-range-start');
+        const dateRangeEnd = document.getElementById('date-range-end');
         const calendarGrid = document.getElementById('calendar-grid');
         const calendarMonth = document.getElementById('calendar-month');
         const calendarPrev = document.getElementById('calendar-prev');
         const calendarNext = document.getElementById('calendar-next');
         const applyDateRange = document.getElementById('apply-date-range');
-
-        const formatDate = (date) => new Intl.DateTimeFormat('id-ID', {
-            day: 'numeric',
-            month: 'short',
-            year: 'numeric',
-        }).format(date);
 
         const toDateKey = (date) => {
             const year = date.getFullYear();
@@ -211,9 +224,11 @@
             return new Date(year, month - 1, day);
         };
 
-        let visibleMonth = new Date(2026, 11, 1);
-        let rangeStart = parseDateKey('2026-12-01');
-        let rangeEnd = parseDateKey('2026-12-31');
+        let rangeStart = dateRangeStart.value ? parseDateKey(dateRangeStart.value) : null;
+        let rangeEnd = dateRangeEnd.value ? parseDateKey(dateRangeEnd.value) : null;
+        let visibleMonth = rangeStart
+            ? new Date(rangeStart.getFullYear(), rangeStart.getMonth(), 1)
+            : new Date();
         let dragging = false;
 
         const renderCalendar = () => {
@@ -231,9 +246,11 @@
                 const date = new Date(startDate);
                 date.setDate(startDate.getDate() + index);
                 const dateKey = toDateKey(date);
-                const inRange = date >= rangeStart && date <= rangeEnd;
-                const isStart = toDateKey(rangeStart) === dateKey;
-                const isEnd = toDateKey(rangeEnd) === dateKey;
+                const isStart = rangeStart !== null && toDateKey(rangeStart) === dateKey;
+                const isEnd = rangeEnd !== null && toDateKey(rangeEnd) === dateKey;
+                const isEdge = isStart || isEnd;
+                const inRange = rangeStart !== null && rangeEnd !== null
+                    && date >= rangeStart && date <= rangeEnd;
                 const isOutsideMonth = date.getMonth() !== visibleMonth.getMonth();
                 const button = document.createElement('button');
 
@@ -242,29 +259,15 @@
                 button.textContent = String(date.getDate());
                 button.className =
                     'flex size-9 items-center justify-center rounded-lg text-xs font-medium transition ' +
-                    (inRange ? 'bg-sage-alt text-primary-dark ' : 'text-foreground hover:bg-sage-soft ') +
-                    (isStart || isEnd ? 'bg-primary text-white hover:bg-primary ' : '') +
+                    (isEdge
+                        ? 'bg-primary-hover text-white '
+                        : inRange
+                            ? 'bg-sage-alt text-primary-dark '
+                            : 'text-foreground hover:bg-sage-soft ') +
                     (isOutsideMonth ? 'opacity-40 ' : '');
                 button.setAttribute('aria-pressed', String(inRange));
                 calendarGrid.appendChild(button);
             }
-        };
-
-        const updateRange = (dateKey) => {
-            const selectedDate = parseDateKey(dateKey);
-
-            if (dragging) {
-                rangeEnd = selectedDate;
-            } else {
-                rangeStart = selectedDate;
-                rangeEnd = selectedDate;
-            }
-
-            if (rangeStart > rangeEnd) {
-                [rangeStart, rangeEnd] = [rangeEnd, rangeStart];
-            }
-
-            renderCalendar();
         };
 
         dateRangeButton.addEventListener('click', () => {
@@ -321,9 +324,8 @@
         });
 
         applyDateRange.addEventListener('click', () => {
-            dateRangeLabel.textContent = `${formatDate(rangeStart)} - ${formatDate(rangeEnd)}`;
-            dateRangePanel.classList.add('hidden');
-            dateRangeButton.setAttribute('aria-expanded', 'false');
+            dateRangeStart.value = rangeStart !== null ? toDateKey(rangeStart) : '';
+            dateRangeEnd.value = rangeEnd !== null ? toDateKey(rangeEnd) : '';
         });
 
         document.addEventListener('click', (event) => {
